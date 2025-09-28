@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TOTOPIX - Pedidos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      min-height: 175px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .header-slider {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .header-slider .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 110%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      animation: pan 20s linear infinite;
+    }
+    .header-slider .slide.active { opacity: 1; }
+
+    @keyframes pan {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-10%); }
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .header-top h1 {
+      font-size: 50px;
+      font-weight: 900;
+      color: #ffeb3b;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+      margin: 0;
+    }
+    .header-top img {
+      max-width: 90px;
+      height: auto;
+      margin-left: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    header h2 {
+      margin-top: 12px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffe066;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Menú */
+    nav {
+      background-color: #333;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 15px;
+      display: inline-block;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #ff9800; }
+
+    /* Banner */
+    .banner {
+      background: linear-gradient(135deg, #ff9800, #e67e00);
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      overflow: hidden;
+      animation: bannerColors 12s infinite alternate ease-in-out;
+    }
+    .banner p {
+      display: inline-block;
+      padding-left: 100%;
+      white-space: nowrap;
+      animation: slide 15s linear infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes bannerColors {
+      0% { background: linear-gradient(135deg, #ff9800, #e67e00); }
+      50% { background: linear-gradient(135deg, #f44336, #d32f2f); }
+      100% { background: linear-gradient(135deg, #ff9800, #e67e00); }
+    }
+
+    /* Main */
+    main {
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    main h2 { font-size: 32px; margin-bottom: 20px; }
+
+    .intro-text {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fffdf7;
+      border-radius: 15px;
+      font-size: 18px;
+      line-height: 1.6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: #444;
+      text-align: justify;
+    }
+
+    /* Formulario de pedidos */
+    .pedido-form {
+      max-width: 600px;
+      margin: 25px auto;
+      text-align: left;
+      background: #fff7eb;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+    .pedido-form label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #e67e00;
+    }
+    .pedido-form input,
+    .pedido-form select,
+    .pedido-form textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .pedido-form button {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ff9800, #e67e00);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .pedido-form button:hover {
+      background: linear-gradient(135deg, #ffa733, #ff9100);
+    }
+
+    /* Horarios */
+    .horarios {
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 600px;
+      background: #fffdf7;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 18px;
+      color: #444;
+    }
+    .horarios h3 {
+      margin-bottom: 10px;
+      color: #e67e00;
+    }
+
+    /* Footer */
+    footer.socials {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 40px;
+    }
+    footer.socials h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #ff9800;
+    }
+    footer.socials p {
+      font-size: 18px;
+    }
+    footer.socials i {
+      color: #ff9800;
+      margin: 0 8px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-slider">
+      <img src="imagen-1.jpg" class="slide active">
+      <img src="imagen-2.jpg" class="slide">
+      <img src="imagen-3.jpg" class="slide">
+    </div>
+    <div class="header-top">
+      <h1>TOTOPIX</h1>
+      <img src="logo.png" alt="Logo Totopix">
+    </div>
+    <h2>Haz tu pedido fácil y rápido</h2>
+  </header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="pedidos.html">Pedidos</a>
+  </nav>
+
+  <div class="banner">
+    <p id="banner-text">🎉 ¡Disfruta del sabor crujiente de Totopix!</p>
+  </div>
+
+  <main>
+    <h2>Haz tu pedido</h2>
+    <p><em>Totopix - Sabor local y crujiente</em></p>
+
+    <!-- Formulario -->
+    <form class="pedido-form" action="#" method="post" onsubmit="alert('Simulación: pedido enviado'); return false;">
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" type="text" required>
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="producto">Producto</label>
+      <select id="producto" name="producto" required>
+        <option value="papas-clasicas">Papas Clásicas</option>
+        <option value="papas-tomate">Papas Adobadas de Tomate</option>
+      </select>
+
+      <label for="cantidad">Cantidad</label>
+      <input id="cantidad" name="cantidad" type="number" min="1" value="1" required>
+
+      <label for="mensaje">Mensaje adicional</label>
+      <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+
+      <button type="submit">Próximamente</button>
+    </form>
+
+    <!-- Horarios -->
+    <div class="horarios">
+      <h3>Horarios de atención</h3>
+      <p>Lunes a Domingo: <strong>8:00 AM - 4:00 PM</strong></p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="socials">
+    <h3>Síguenos y no te pierdas nuestras promociones</h3>
+    <p>
+      <i class="fa-brands fa-facebook"></i> Facebook |
+      <i class="fa-brands fa-instagram"></i> Instagram |
+      <i class="fa-brands fa-tiktok"></i> TikTok
+    </p>
+  </footer>
+
+  <script>
+    // Slider header
+    const slides = document.querySelectorAll('.header-slider .slide');
+    let currentSlide = 0;
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 5000);
+
+    // Banner frases
+    const frases = [
+      "🎉 ¡Disfruta del sabor crujiente de Totopix!",
+      "🚚 Envíos gratis en compras mayores a $600",
+      "🌟 Cada papa es hecha con amor y tradición",
+      "🥳 Sabor único, directo de nuestra tierra a tu mesa",
+      "💛 Botanas crujientes que todos disfrutarán"
+    ];
+    let indice = 0;
+    const bannerText = document.getElementById('banner-text');
+    setInterval(() => {
+      indice = (indice + 1) % frases.length;
+      bannerText.textContent = frases[indice];
+    }, 5000);
+  </script>
+</body>
+</html>
+
